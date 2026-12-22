@@ -5,7 +5,7 @@ and opens a PR. Pranav reviews and merges or closes it; one open PR at a time.
 Tags: `[gpu]` may use the local RTX 5060 Ti overnight (3 h cap). `[you]` is Pranav's own work; the builder skips it.
 Edit this file freely: reorder, reword, add items, or delete them.
 
-- [ ] repo-hygiene: Stop tracking build output and caches
+- [x] repo-hygiene: Stop tracking build output and caches
   Untrack LaTeX build files under report/ and slides/ (.aux .log .fls .fdb_latexmk .synctex.gz .out .toc .nav .snm .vrb)
   and every __pycache__/*.pyc; add them to .gitignore. Keep report.pdf, slides.pdf and all .tex sources.
 - [ ] readme: Results-first README

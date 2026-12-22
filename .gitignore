@@ -6,3 +6,19 @@ src/*.pyc
 .venv/*
 .claude/*
 data/*
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# LaTeX build output (keep .tex sources and final PDFs)
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.out
+*.toc
+*.nav
+*.snm
+*.vrb
