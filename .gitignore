@@ -1,6 +1,7 @@
 .env
 .planning/*
 docs/*
+!docs/SPEC.md
 src/__pycache__/*
 src/*.pyc
 .venv/*

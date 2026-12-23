@@ -1,16 +1,19 @@
-# MatrixInverse-LLM
+# MatrixInverse-LLM: original project spec
+
+> The plan written before the experiment. For what was actually run (2x2 and 3x3 matrices) and the results,
+> see the [README](../README.md).
 
 ## Project Goal
 
-Build a Python research pipeline that tests how accurately a small LLM can output the inverse of dense square matrices after supervised LoRA fine-tuning on synthetic data. The system must generate valid random invertible matrices, compute trusted inverse targets with numerical linear algebra, evaluate model outputs numerically, fine-tune the model, and compare pre/post-training performance.[cite:166][cite:169][cite:175]
+Build a Python research pipeline that tests how accurately a small LLM can output the inverse of dense square matrices after supervised LoRA fine-tuning on synthetic data. The system must generate valid random invertible matrices, compute trusted inverse targets with numerical linear algebra, evaluate model outputs numerically, fine-tune the model, and compare pre/post-training performance.
 
 ## Core Research Question
 
-How accurately can a small LoRA-tuned LLM produce the inverse of dense real-valued matrices, and how does accuracy change as matrix size and condition number increase?[cite:166][cite:177]
+How accurately can a small LoRA-tuned LLM produce the inverse of dense real-valued matrices, and how does accuracy change as matrix size and condition number increase?
 
 ## MVP Scope
 
-The MVP should focus on a working end-to-end experiment rather than a polished research platform.[cite:175][cite:178]
+The MVP should focus on a working end-to-end experiment rather than a polished research platform.
 
 ### In scope
 - Python project only
@@ -36,7 +39,7 @@ The MVP should focus on a working end-to-end experiment rather than a polished r
 
 ## Scientific Framing
 
-The gold inverse should be treated as a trusted numerical target, not exact symbolic truth, because floating-point inversion is inherently approximate. Ground truth must therefore be validated using residual checks against the identity matrix rather than described as mathematically certain.[cite:166][cite:169]
+The gold inverse should be treated as a trusted numerical target, not exact symbolic truth, because floating-point inversion is inherently approximate. Ground truth must therefore be validated using residual checks against the identity matrix rather than described as mathematically certain.
 
 ## System Overview
 
@@ -47,13 +50,13 @@ The pipeline has six major stages:
 3. Serialize matrices and inverses into a strict machine-readable text format.
 4. Evaluate the base model on a frozen held-out set.
 5. Fine-tune the model with LoRA on the synthetic train set.
-6. Re-evaluate and compare baseline vs fine-tuned performance.[cite:169][cite:175][cite:178]
+6. Re-evaluate and compare baseline vs fine-tuned performance.
 
 ## Dataset Specification
 
 ### Matrix generation
 
-Generate matrices \(A \in \mathbb{R}^{n \times n}\) for a configurable list of sizes. Entries should be sampled from a bounded continuous distribution such as uniform[-1, 1]. Reject matrices that are singular or near-singular using determinant and condition-number filters so the inverse targets are numerically stable.[cite:166][cite:169]
+Generate matrices \(A \in \mathbb{R}^{n \times n}\) for a configurable list of sizes. Entries should be sampled from a bounded continuous distribution such as uniform[-1, 1]. Reject matrices that are singular or near-singular using determinant and condition-number filters so the inverse targets are numerically stable.
 
 ### Acceptance criteria for generated matrices
 - Matrix is square and dense
@@ -78,7 +81,7 @@ Each example should store:
 
 ## Prompt and Output Format
 
-The text format must be extremely strict so parsing is deterministic and malformed generations are easy to detect.[cite:175]
+The text format must be extremely strict so parsing is deterministic and malformed generations are easy to detect.
 
 ### Input format
 
@@ -108,7 +111,7 @@ a31, a32, a33
 
 ## Evaluation Specification
 
-The predicted inverse \(X_{pred}\) must be scored both by direct distance to the gold inverse and by functional correctness as an inverse.[cite:166][cite:169]
+The predicted inverse \(X_{pred}\) must be scored both by direct distance to the gold inverse and by functional correctness as an inverse.
 
 ### Per-example metrics
 - Parse success
@@ -142,7 +145,7 @@ Evaluation must report:
 
 ## Fine-Tuning Specification
 
-Use supervised LoRA fine-tuning on prompt/target pairs. LoRA is appropriate because it reduces training cost and complexity while still enabling targeted adaptation for narrow tasks.[cite:125][cite:180]
+Use supervised LoRA fine-tuning on prompt/target pairs. LoRA is appropriate because it reduces training cost and complexity while still enabling targeted adaptation for narrow tasks.
 
 ### Training inputs
 - `input_text` as prompt
@@ -248,8 +251,8 @@ The MVP is successful if it can:
 - train on it
 - evaluate the base model and the fine-tuned model on a frozen test set
 - show quantitative metrics comparing the two
-- break out results by matrix size and tolerance bucket.[cite:175][cite:178]
+- break out results by matrix size and tolerance bucket.
 
 ## Deadline Strategy
 
-Because time is limited, the implementation must prioritize a working experiment on 3x3 to 5x5 matrices first. Larger sizes like 8x8 or 10x10 should be treated as stretch goals after the core pipeline works.[cite:177][cite:178]
+Because time is limited, the implementation must prioritize a working experiment on 3x3 to 5x5 matrices first. Larger sizes like 8x8 or 10x10 should be treated as stretch goals after the core pipeline works.
