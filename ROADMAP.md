@@ -8,7 +8,7 @@ Edit this file freely: reorder, reword, add items, or delete them.
 - [x] repo-hygiene: Stop tracking build output and caches
   Untrack LaTeX build files under report/ and slides/ (.aux .log .fls .fdb_latexmk .synctex.gz .out .toc .nav .snm .vrb)
   and every __pycache__/*.pyc; add them to .gitignore. Keep report.pdf, slides.pdf and all .tex sources.
-- [ ] readme: Results-first README
+- [x] readme: Results-first README
   Move the current spec in README.md to docs/SPEC.md and drop the [cite:N] markers. New README: the question, the
   method in 4-5 lines, a results table built from outputs/metrics/experiment_summary.json (baseline vs fine-tuned),
   the main failure modes, how to reproduce, and links to report/report.pdf and slides/slides.pdf.
